@@ -1,0 +1,15 @@
+services:
+  axis-telemetry-validator:
+    build: .
+    container_name: axis-telemetry-validator
+    environment:
+      AXIS_TELEMETRY_SECRET: ${AXIS_TELEMETRY_SECRET}
+      GROUND_STATION_TOKEN: ${GROUND_STATION_TOKEN}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"

@@ -1,0 +1,11 @@
+axis_edge_node:
+  scheduler: PREEMPT_RT
+  telemetry_priority: high
+  ai_inference_priority: medium
+  logs_priority: low
+  memory_policy:
+    cgroups_v2: true
+    zram: true
+  storage_policy:
+    filesystem: F2FS
+    batch_logs: true

@@ -1,0 +1,7 @@
+Evidência – Auditoria de Dependências sem Vulnerabilidades
+
+Durante a execução do pipeline DevSecOps do AXIS foi realizada uma auditoria automática das dependências da aplicação utilizando a ferramenta pip-audit. O processo verificou todas as bibliotecas definidas no arquivo requirements.txt comparando suas versões com bases públicas de vulnerabilidades conhecidas.
+
+O resultado apresentado indicou que nenhuma vulnerabilidade conhecida foi identificada nas dependências utilizadas pelo projeto, demonstrando que os componentes da aplicação encontram-se atualizados e compatíveis com os requisitos de segurança estabelecidos para a solução.
+
+Essa validação contribui para reduzir riscos relacionados à exploração de bibliotecas vulneráveis e reforça a confiabilidade do ambiente de execução da plataforma.

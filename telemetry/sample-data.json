@@ -1,0 +1,12 @@
+{
+  "satellite_id": "AXIS-EDGE-01",
+  "timestamp": "2026-06-09T22:00:00Z",
+  "event_type": "climate_stress",
+  "region": "LATAM-01",
+  "risk_score": 78,
+  "payload": {
+    "temperature_anomaly": 2.1,
+    "rainfall_deficit": 0.42,
+    "logistics_pressure": 0.64
+  }
+}

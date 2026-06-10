@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: axis-telemetry-validator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: axis-telemetry-validator
+  template:
+    metadata:
+      labels:
+        app: axis-telemetry-validator
+    spec:
+      serviceAccountName: axis-telemetry-sa
+      containers:
+        - name: validator
+          image: axis-telemetry-validator:latest
+          env:
+            - name: AXIS_TELEMETRY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: axis-secrets
+                  key: AXIS_TELEMETRY_SECRET
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

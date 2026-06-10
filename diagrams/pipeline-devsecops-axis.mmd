@@ -1,0 +1,16 @@
+flowchart LR
+    A[Developer<br/>Commit / Pull Request]
+    B[GitHub Repository]
+    C[GitHub Actions]
+
+    D[Gitleaks<br/>Secret Scan]
+    E[Bandit<br/>SAST]
+    F[pip-audit<br/>SCA]
+    G[Telemetry Integrity<br/>Checksum / HMAC]
+    H[Docker Build]
+    I[Trivy Image Scan]
+    J[K3s Validation]
+    K[Deploy Aprovado]
+
+    A --> B --> C
+    C --> D --> E --> F --> G --> H --> I --> J --> K

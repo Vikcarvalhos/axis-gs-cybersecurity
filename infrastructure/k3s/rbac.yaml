@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: axis-telemetry-sa
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: axis-telemetry-readonly
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: axis-telemetry-readonly-binding
+subjects:
+  - kind: ServiceAccount
+    name: axis-telemetry-sa
+roleRef:
+  kind: Role
+  name: axis-telemetry-readonly
+  apiGroup: rbac.authorization.k8s.io

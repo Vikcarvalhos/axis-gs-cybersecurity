@@ -1,0 +1,7 @@
+Evidência – Validação de Integridade da Telemetria
+
+Durante a execução do pipeline DevSecOps foi realizado um teste automatizado de integridade da telemetria através do componente telemetry_validator.py. O objetivo dessa validação é garantir que os pacotes recebidos pela infraestrutura terrestre não tenham sofrido alterações indevidas durante a transmissão.
+
+O controle foi implementado especificamente para o projeto AXIS e representa uma camada adicional de proteção além das verificações tradicionais de código e dependências. Enquanto ferramentas como Bandit, Trivy e pip-audit analisam aspectos técnicos da aplicação, a validação de telemetria garante a confiabilidade dos dados utilizados pelos modelos preditivos.
+
+O resultado apresentado indica que os testes foram executados com sucesso, confirmando a integridade dos pacotes processados pela solução e demonstrando a efetividade do mecanismo de verificação implementado.
